@@ -1,0 +1,1058 @@
+﻿
+/* ==========================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 5%,
+            #7624ed 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 95% 95%,
+            #7020df 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #391078,
+            #23045d
+        );
+}
+
+
+/* ==========================================
+   2. ОБЩИЙ КОНТЕЙНЕР
+========================================== */
+
+.screens {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* Общие свойства экранов */
+
+.screen {
+    position: relative;
+
+    width: 100%;
+    min-height: 645px;
+
+    overflow: hidden;
+
+    border: 4px solid rgba(166, 76, 255, 0.8);
+    border-radius: 45px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(112, 35, 205, 0.75),
+            rgba(48, 8, 120, 0.92)
+        );
+
+    box-shadow:
+        0 15px 40px rgba(20, 0, 60, 0.4),
+        inset 0 0 35px rgba(178, 100, 255, 0.12);
+}
+
+
+/* ==========================================
+   3. ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+========================================== */
+
+/* Скрытые экраны */
+
+.screen {
+    display: none;
+}
+
+/* Активный экран */
+
+.screen.active {
+    display: block;
+}
+
+
+/* ==========================================
+   4. ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ
+========================================== */
+
+.screen::before,
+.screen::after {
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.screen::before {
+    width: 360px;
+    height: 360px;
+
+    top: -220px;
+    left: -190px;
+
+    background: rgba(159, 78, 255, 0.16);
+}
+
+.screen::after {
+    width: 300px;
+    height: 300px;
+
+    bottom: -210px;
+    right: -170px;
+
+    background: rgba(125, 53, 225, 0.2);
+}
+
+
+/* Контент поверх декоративных фигур */
+
+.screen > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   5. ЭКРАН 1 — ГЛАВНОЕ МЕНЮ
+========================================== */
+
+
+/* ШАПКА */
+
+.menu-header {
+    height: 125px;
+
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(120, 50, 210, 0.16);
+}
+
+
+/* ПРОФИЛЬ */
+
+.profile {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* АВАТАРКА */
+
+.avatar {
+    width: 95px;
+    height: 95px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 3px solid rgba(210, 180, 255, 0.6);
+
+    background: linear-gradient(
+        145deg,
+        #a56aff,
+        #4b1b9c
+    );
+
+    font-size: 48px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ИМЯ ПОЛЬЗОВАТЕЛЯ */
+
+#userName {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#userName:hover {
+    color: #ffda36;
+}
+
+
+/* ИСТОРИЯ ИГР */
+
+.history {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    text-align: center;
+
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.history:hover {
+    opacity: 0.8;
+}
+
+
+/* ИКОНКА ИСТОРИИ */
+
+.history-icon {
+    width: 78px;
+    height: 78px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 5px;
+
+    padding: 18px;
+
+    border-radius: 50%;
+
+    background: rgba(175, 100, 255, 0.35);
+}
+
+.history-icon span {
+    width: 10px;
+
+    border-radius: 5px;
+
+    background: white;
+}
+
+.history-icon span:nth-child(1) {
+    height: 18px;
+}
+
+.history-icon span:nth-child(2) {
+    height: 29px;
+}
+
+.history-icon span:nth-child(3) {
+    height: 39px;
+}
+
+
+/* ==========================================
+   6. ЦЕНТРАЛЬНАЯ ЧАСТЬ МЕНЮ
+========================================== */
+
+.menu-content {
+    padding: 35px 30px 25px;
+}
+
+
+/* ЗАГОЛОВОК */
+
+.menu-content h1 {
+    text-align: center;
+
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 800;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   7. КНОПКА PLAY
+========================================== */
+
+.play-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 35px;
+
+    margin: 25px 0 15px;
+}
+
+.play-button {
+    width: 190px;
+    height: 190px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #ffdb39,
+        #ffb900
+    );
+
+    box-shadow:
+        0 9px 0 #e99b00,
+        0 15px 30px rgba(0, 0, 0, 0.3);
+
+    cursor: pointer;
+
+    transition: transform 0.2s;
+}
+
+.play-button:hover {
+    transform: scale(1.05);
+}
+
+.play-button:active {
+    transform: scale(0.96);
+}
+
+
+/* ТРЕУГОЛЬНИК PLAY */
+
+.play-icon {
+    width: 0;
+    height: 0;
+
+    border-top: 40px solid transparent;
+    border-bottom: 40px solid transparent;
+
+    border-left: 65px solid #351078;
+
+    margin-left: 12px;
+}
+
+
+/* ==========================================
+   8. ЖЁЛТЫЕ ДЕКОРАТИВНЫЕ ПОЛОСКИ
+========================================== */
+
+.decor {
+    position: relative;
+
+    width: 40px;
+    height: 65px;
+}
+
+.decor::before,
+.decor::after {
+    content: "";
+
+    position: absolute;
+
+    width: 35px;
+    height: 8px;
+
+    border-radius: 10px;
+
+    background: #ffce25;
+}
+
+.decor-left::before {
+    top: 10px;
+    transform: rotate(30deg);
+}
+
+.decor-left::after {
+    bottom: 10px;
+    transform: rotate(-15deg);
+}
+
+.decor-right::before {
+    top: 10px;
+    transform: rotate(-30deg);
+}
+
+.decor-right::after {
+    bottom: 10px;
+    transform: rotate(15deg);
+}
+
+
+/* ==========================================
+   9. ВЫБОР РЕЖИМА
+========================================== */
+
+.modes {
+    margin-top: 20px;
+}
+
+.modes h2 {
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.mode {
+    flex: 1;
+    min-width: 0;
+
+    padding: 18px 10px;
+
+    border: 2px solid rgba(180, 105, 255, 0.2);
+    border-radius: 40px;
+
+    background: rgba(139, 65, 225, 0.65);
+
+    color: white;
+
+    font-size: clamp(14px, 2vw, 25px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+/* ВЫБРАННЫЙ РЕЖИМ */
+
+.mode.active {
+    background: linear-gradient(
+        145deg,
+        #ffda36,
+        #ffb900
+    );
+
+    color: #381080;
+
+    border-color: #ffce27;
+}
+
+.mode:hover {
+    filter: brightness(1.15);
+}
+
+
+/* ==========================================
+   10. ЭКРАН 2 — ИГРОВОЙ ПРОЦЕСС
+========================================== */
+
+.game-screen {
+    padding: 30px 45px;
+}
+
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+
+/* СТАТИСТИКА */
+
+.statistics p {
+    font-size: 25px;
+
+    color: #e4d3ff;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.statistics strong {
+    color: white;
+    margin-left: 8px;
+}
+
+
+/* ==========================================
+   11. КНОПКА НАЗАД
+========================================== */
+
+.back-button {
+    padding: 12px 20px;
+
+    border: 2px solid rgba(180, 105, 255, 0.4);
+    border-radius: 30px;
+
+    background: rgba(139, 65, 225, 0.65);
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #873bd5;
+}
+
+
+/* ==========================================
+   12. ИГРОВАЯ ЧАСТЬ
+========================================== */
+
+.game-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 25px;
+
+    margin-top: 45px;
+}
+
+
+/* КАРТОЧКА СО СЛОВОМ */
+
+.word-card {
+    width: 305px;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #f8edff,
+        #e8d1ff
+    );
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.25);
+
+    color: #351078;
+
+    font-size: 85px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   13. ПОЛЕ ОТВЕТА
+========================================== */
+
+.answer-section {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.answer-section label {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+
+/* ПОЛЕ ВВОДА */
+
+.answer-section input {
+    width: 100%;
+    height: 75px;
+
+    padding: 10px 20px;
+
+    border: 4px solid rgba(150, 70, 235, 0.4);
+    border-radius: 45px;
+
+    outline: none;
+
+    background: rgba(116, 46, 190, 0.5);
+
+    color: white;
+
+    font-size: 24px;
+}
+
+.answer-section input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 17px;
+}
+
+.answer-section input:focus {
+    border-color: #c18aff;
+}
+
+.answer-section input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   14. КНОПКА ПРОВЕРКИ
+========================================== */
+
+.check-button {
+    width: 100%;
+    min-height: 80px;
+
+    padding: 10px;
+
+    border: 3px solid rgba(185, 120, 255, 0.5);
+    border-radius: 45px;
+
+    background: linear-gradient(
+        145deg,
+        #963fe8,
+        #6820c5
+    );
+
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.check-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.check-button:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   15. СООБЩЕНИЕ ОТВЕТА
+========================================== */
+
+.answer-feedback {
+    min-height: 25px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    line-height: 1.4;
+}
+
+.answer-feedback.correct {
+    color: #72ffad;
+}
+
+.answer-feedback.incorrect {
+    color: #ff9a9a;
+}
+
+
+/* ==========================================
+   16. ПРОГРЕСС-БАР
+========================================== */
+
+.progress-section {
+    position: absolute;
+
+    left: 45px;
+    right: 45px;
+
+    bottom: 42px;
+}
+
+
+/* ПРОЦЕНТЫ */
+
+.progress-value {
+    display: block;
+
+    text-align: center;
+
+    font-size: 29px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+
+/* ФОН ПРОГРЕССА */
+
+.progress-bar {
+    width: 100%;
+    height: 34px;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background: rgba(25, 0, 80, 0.7);
+}
+
+
+/* ЗАПОЛНЕНИЕ */
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        90deg,
+        #ffdb35,
+        #ffb900
+    );
+
+    transition: width 0.3s ease;
+}
+
+
+/* ==========================================
+   17. ОКНО ИСТОРИИ ИГР
+========================================== */
+
+.history-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(15, 0, 40, 0.8);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* ОТКРЫТОЕ ОКНО */
+
+.history-modal.visible {
+    display: flex;
+}
+
+
+/* СОДЕРЖИМОЕ ОКНА */
+
+.history-window {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border: 2px solid #a34dff;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #5714a5,
+        #2d086d
+    );
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ЗАГОЛОВОК ИСТОРИИ */
+
+.history-window h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+
+/* КНОПКА ЗАКРЫТИЯ */
+
+.close-history {
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    border: none;
+
+    background: none;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+/* ОТДЕЛЬНАЯ ТРЕНИРОВКА */
+
+.history-item {
+    padding: 15px;
+    margin-bottom: 15px;
+
+    border-radius: 15px;
+
+    background: rgba(150, 75, 230, 0.25);
+}
+
+.history-item h3 {
+    margin-bottom: 8px;
+    color: #ffda36;
+}
+
+.history-item p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.history-item details {
+    margin-top: 12px;
+}
+
+.history-item summary {
+    cursor: pointer;
+    color: #d9b8ff;
+}
+
+.history-item details p {
+    padding: 5px 0;
+}
+
+
+/* ==========================================
+   18. АДАПТИВНОСТЬ — ПЛАНШЕТЫ
+========================================== */
+
+@media (max-width: 850px) {
+
+    .screens {
+        max-width: 750px;
+    }
+
+    .screen {
+        min-height: 620px;
+    }
+
+    .menu-content h1 {
+        font-size: 48px;
+    }
+
+    .mode {
+        font-size: 20px;
+    }
+
+    .word-card {
+        width: 260px;
+    }
+
+    .game-screen {
+        padding: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   19. АДАПТИВНОСТЬ — ТЕЛЕФОНЫ
+========================================== */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .screen {
+        border-radius: 28px;
+        min-height: 620px;
+    }
+
+
+    /* ГЛАВНОЕ МЕНЮ */
+
+    .menu-header {
+        padding: 15px;
+        height: 95px;
+    }
+
+    .profile {
+        font-size: 21px;
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+    }
+
+    .history {
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .history-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .menu-content {
+        padding: 25px 15px;
+    }
+
+    .menu-content h1 {
+        font-size: 34px;
+    }
+
+    .play-button {
+        width: 140px;
+        height: 140px;
+    }
+
+    .play-icon {
+        border-top-width: 30px;
+        border-bottom-width: 30px;
+        border-left-width: 48px;
+    }
+
+    .mode-buttons {
+        gap: 7px;
+    }
+
+    .mode {
+        padding: 15px 5px;
+        font-size: 14px;
+    }
+
+
+    /* ИГРОВОЙ ЭКРАН */
+
+    .game-screen {
+        padding: 25px 20px;
+        min-height: 720px;
+    }
+
+    .game-header {
+        align-items: center;
+    }
+
+    .statistics p {
+        font-size: 16px;
+    }
+
+    .back-button {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .game-content {
+        flex-direction: column;
+
+        margin-top: 30px;
+
+        gap: 20px;
+    }
+
+    .word-card {
+        width: 190px;
+        font-size: 60px;
+    }
+
+    .answer-section {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .answer-section label {
+        font-size: 24px;
+    }
+
+    .answer-section input {
+        height: 60px;
+    }
+
+    .check-button {
+        min-height: 60px;
+        font-size: 21px;
+    }
+
+    .answer-feedback {
+        font-size: 14px;
+    }
+
+    .progress-section {
+        left: 20px;
+        right: 20px;
+        bottom: 25px;
+    }
+
+    .progress-value {
+        font-size: 24px;
+    }
+
+    .history-window {
+        padding: 25px 20px;
+    }
+
+}

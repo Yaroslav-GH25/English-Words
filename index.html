@@ -1,0 +1,235 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English Words</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="screens">
+
+        <!-- ================================= -->
+        <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+        <!-- ================================= -->
+
+        <section class="screen menu-screen active">
+
+            <!-- Шапка главного меню -->
+
+            <header class="menu-header">
+
+                <!-- Профиль пользователя -->
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        👨🏻‍💻
+                    </div>
+
+                    <span id="userName" title="Нажмите, чтобы изменить имя">
+                        Ярослав
+                    </span>
+
+                </div>
+
+
+                <!-- История игр -->
+
+                <div class="history" id="showHistory">
+
+                    <span>История<br>игр</span>
+
+                    <div class="history-icon">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Центральная часть меню -->
+
+            <div class="menu-content">
+
+                <h1>English words</h1>
+
+
+                <!-- Кнопка Play -->
+
+                <div class="play-wrapper">
+
+                    <div class="decor decor-left"></div>
+
+                    <button
+                        class="play-button"
+                        id="startGame"
+                        aria-label="Начать игру"
+                    >
+
+                        <span class="play-icon"></span>
+
+                    </button>
+
+                    <div class="decor decor-right"></div>
+
+                </div>
+
+
+                <!-- Выбор категории -->
+
+                <div class="modes">
+
+                    <h2>Режимы:</h2>
+
+                    <div class="mode-buttons">
+
+                        <button class="mode">
+                            Сущ
+                        </button>
+
+                        <button class="mode active">
+                            Глагол
+                        </button>
+
+                        <button class="mode">
+                            Прилагательное
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- ЭКРАН 2: ИГРОВОЙ ПРОЦЕСС -->
+        <!-- ================================= -->
+
+        <section class="screen game-screen">
+
+            <!-- Верхняя часть: статистика и возврат -->
+
+            <header class="game-header">
+
+                <div class="statistics">
+
+                    <p>
+                        Кол-во карточек:
+                        <strong id="totalCards">10</strong>
+                    </p>
+
+                    <p>
+                        Кол-во правильных:
+                        <strong id="correctAnswers">0</strong>
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="back-button"
+                    id="backToMenu"
+                >
+                    ← Назад
+                </button>
+
+            </header>
+
+
+            <!-- Центральная игровая часть -->
+
+            <div class="game-content">
+
+
+                <!-- Карточка с английским словом -->
+
+                <div class="word-card">
+
+                    <span id="englishWord">
+                        hit
+                    </span>
+
+                </div>
+
+
+                <!-- Ввод ответа -->
+
+                <div class="answer-section">
+
+                    <label for="answer">
+                        Ответ:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="answer"
+                        placeholder="Введите перевод"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+
+                    <!-- Сообщение о правильности
+                         ответа создаётся через JavaScript -->
+
+                    <button
+                        class="check-button"
+                        id="checkAnswer"
+                    >
+                        Проверить
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Нижняя часть: прогресс -->
+
+            <div class="progress-section">
+
+                <span
+                    class="progress-value"
+                    id="progressValue"
+                >
+                    0%
+                </span>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
