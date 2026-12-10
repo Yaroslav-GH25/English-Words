@@ -30,6 +30,14 @@ const progressValue = document.getElementById("progressValue");
 
 const historyButton = document.getElementById("showHistory");
 
+// Создаём область для сообщений об ответе
+
+const feedback = document.createElement("div");
+
+feedback.className = "answer-feedback";
+
+answerInput.insertAdjacentElement("afterend", feedback);
+
 
 // ==========================================
 // 2. ОСНОВНЫЕ ПЕРЕМЕННЫЕ
